@@ -118,6 +118,17 @@ class AppTkinter:
         # Evento ratón: doble clic sobre un ítem lo marca como completado
         self.tree.bind("<Double-1>", lambda event: self.marcar_completada())
 
+        # Tecla C → marcar tarea seleccionada como completada
+        self.root.bind("<C>", lambda event: self.marcar_completada())
+
+        # Tecla Delete y D → eliminar tarea seleccionada
+        self.root.bind("<Delete>", lambda event: self.eliminar_tarea())
+        self.root.bind("<d>", lambda event: self.eliminar_tarea())
+        self.root.bind("<D>", lambda event: self.eliminar_tarea())
+
+        # Tecla Escape → cerrar la aplicación
+        self.root.bind("<Escape>", lambda event: self.root.destroy())
+
     def _refrescar_lista(self):
         """Carga todas las tareas desde el servicio y actualiza la tabla."""
         self.tree.delete(*self.tree.get_children())
